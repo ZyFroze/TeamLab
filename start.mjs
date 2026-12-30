@@ -1,0 +1,10 @@
+import {existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+if(!existsSync('dist/index.html')) throw Error('Run npm run build first');
+process.env.FRONTEND_DIR=resolve('dist');
+process.env.HOST ||= '127.0.0.1';
+process.env.PORT ||= '18103';
+process.env.DATA_DIR ||= resolve('backend/data');
+await import('./backend/server.mjs');
